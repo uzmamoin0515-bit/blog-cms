@@ -4,9 +4,6 @@ import "@/components/tiptap-ui-primitive/toolbar/toolbar.scss"
 import { cn } from "@/lib/tiptap-utils"
 import { useMenuNavigation } from "@/hooks/use-menu-navigation"
 import { useComposedRef } from "@/hooks/use-composed-ref"
-import { Button } from "../button"
-import { useCurrentEditor } from "@tiptap/react"
-import { Link } from "react-router"
 
 type BaseProps = React.HTMLAttributes<HTMLDivElement>
 
@@ -85,7 +82,6 @@ export const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(
     const toolbarRef = useRef<HTMLDivElement>(null)
     const composedRef = useComposedRef(toolbarRef, ref)
     useToolbarNavigation(toolbarRef)
-    const { editor } = useCurrentEditor()
     return (
       <div
         ref={composedRef}
@@ -95,15 +91,7 @@ export const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(
         className={cn("tiptap-toolbar", className)}
         {...props}
       >
-        <Button>
-          <Link to="/posts">go Back</Link>
-        </Button>
         {children}
-        <Button
-          onClick={() => alert(JSON.stringify({ content: editor?.getHTML() }))}
-        >
-          Save Posts
-        </Button>
       </div>
     )
   }
